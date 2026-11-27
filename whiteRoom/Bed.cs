@@ -1,7 +1,7 @@
 using UnityEnigne;
 
-public class toilet : MonoBehaviour, collisionInterface{
-    [SerializeField] private GameObject toiletObj;
+public class Bed : MonoBehaviour, collisionInterface{
+    [SerializeField] private GameObject bedObj;
     
     public void collisionEnter(Collision2D target)
     {

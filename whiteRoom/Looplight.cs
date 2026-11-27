@@ -1,7 +1,7 @@
 using UnityEnigne;
 
-public class desk : MonoBehaviour, collisionInterface{
-    [SerializeField] private GameObject deskObj;
+public class Looplight : MonoBehaviour, collisionInterface{
+    [SerializeField] private GameObject looplightObj;
     
     public void collisionEnter(Collision2D target)
     {

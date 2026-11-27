@@ -31,5 +31,6 @@ public class DialogueBoxSetting : MonoBehaviour
         parentAsset.setActive(true);
     }
 
+    
 
 }

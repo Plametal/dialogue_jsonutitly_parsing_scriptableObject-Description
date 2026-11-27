@@ -1,6 +1,6 @@
 using UnityEnigne;
 
-public class table : MonoBehaviour, collisionInterface{
+public class Table : MonoBehaviour, collisionInterface{
     [SerializeField] private GameObject tableObj;
     
     public void collisionEnter(Collision2D target)
@@ -11,3 +11,4 @@ public class table : MonoBehaviour, collisionInterface{
         }
     }
 }
+

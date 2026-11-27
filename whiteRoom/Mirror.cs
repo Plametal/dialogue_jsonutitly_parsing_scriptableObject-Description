@@ -1,6 +1,6 @@
 using UnityEnigne;
 
-public class mirror : MonoBehaviour, collisionInterface{
+public class Mirror : MonoBehaviour, collisionInterface{
     [SerializeField] private GameObject mirrorObj;
     
     public void collisionEnter(Collision2D target)

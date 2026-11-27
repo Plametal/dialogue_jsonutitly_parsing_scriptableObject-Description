@@ -1,7 +1,7 @@
 using UnityEnigne;
 
-public class hobby : MonoBehaviour, collisionInterface{
-    [SerializeField] private GameObject hobbyObj;
+public class SideWindow : MonoBehaviour, collisionInterface{
+    [SerializeField] private GameObject sideWindowObj;
     
     public void collisionEnter(Collision2D target)
     {

@@ -1,7 +1,7 @@
 using UnityEnigne;
 
-public class bed : MonoBehaviour, collisionInterface{
-    [SerializeField] private GameObject bedObj;
+public class Exit : MonoBehaviour, collisionInterface{
+    [SerializeField] private GameObject exitObj;
     
     public void collisionEnter(Collision2D target)
     {

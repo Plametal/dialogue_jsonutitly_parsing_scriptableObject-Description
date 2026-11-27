@@ -1,7 +1,7 @@
 using UnityEnigne;
 
-public class looplight : MonoBehaviour, collisionInterface{
-    [SerializeField] private GameObject looplightObj;
+public class Toilet : MonoBehaviour, collisionInterface{
+    [SerializeField] private GameObject toiletObj;
     
     public void collisionEnter(Collision2D target)
     {
