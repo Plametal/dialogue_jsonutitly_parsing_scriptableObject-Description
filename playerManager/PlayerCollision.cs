@@ -33,78 +33,100 @@ public class playerCollision : MonoBehaviour, collisionInterface
         Desk desk = target.GetComponent<Desk>();
         if (desk != null)
         {
-            desk.CollisionExit(target);
+            desk.CollisionEnter(target);
         }
 
         Hobby hobby = target.GetComponent<Hobby>();
         if (hobby != null)
         {
-            hobby.CollisionExit(target);
+            hobby.CollisionEnter(target);
         }
 
         LivingRoom livingRoom = target.GetComponent<LivingRoom>();
         if (livingRoom != null)
         {
-            livingRoom.CollisionExit(target);
+            livingRoom.CollisionEnter(target);
         }
 
         Looplight looplight = target.GetComponent<Looplight>();
         if (looplight != null)
         {
-            looplight.CollisionExit(target);
+            looplight.CollisionEnter(target);
         }
 
         Mirror mirror = target.GetComponent<Mirror>();
         if (mirror != null)
         {
-            mirror.CollisionExit(target);
+            mirror.CollisionEnter(target);
         }
 
         PresentBox presentBox = target.GetComponent<PresentBox>();
         if (presentBox != null)
         {
-            presentBox.CollisionExit(target);
+            presentBox.CollisionEnter(target);
         }
 
         SideWindow sideWindow = target.GetComponent<SideWindow>();
         if (sideWindow != null)
         {
-            sideWindow.CollisionExit(target);
+            sideWindow.CollisionEnter(target);
         }
 
         Table table = target.GetComponent<Table>();
         if (table != null)
         {
-            table.CollisionExit(target);
+            table.CollisionEnter(target);
         }
 
         Toilet toilet = target.GetComponent<Toilet>();
         if (toilet != null)
         {
-            toilet.CollisionExit(target);
+            toilet.CollisionEnter(target);
         }
 
         WhiteRoomBookShelf whiteRoomBookShelf = target.GetComponent<WhiteRoomBookShelf>();
         if (whiteRoomBookShelf != null)
         {
-            whiteRoomBookShelf.CollisionExit(target);
+            whiteRoomBookShelf.CollisionEnter(target);
         }
         
-
-        
+        SomeOne someone = target.GetComponent<Someone>();
+        if(someone != null)
+        {
+            someone.CollisionEnter(target);
+        }
     }
 
     public void OnCollisionExit2D(Collision2D target)
     {
+        //여기서 키 처리 해줘야 함
+        if(target.tag == "collision")
+        {
+            UiManager.instance.showoffBtn();
+        }
+        
         collisionInterface collisionInterface = target.GetComponent<collisionInterface>();
         if(collisionInterface != null)
         {
             collisionInterface.collisionExit(target.gameObject);
         }
+
+        SomeOne someone = target.GetComponent<Someone>();
+        if(someone != null)
+        {
+            someone.CollisionExit(target);
+        }
     }
 
+    //여기 나와있는 collision tag는 상호작용 가능한 아이템을 나타내며
+    //나중에 호칭을 변경할 예정
     public void OnCollisionStay2D(Collision2D target)
     {
+        if (target.tag("collision"))
+        {
+            UiManager.instance.showBtn();
+        }
+
         collisionInterface collisionInterface = target.GetComponent<collisionInterface>();
         if(collisionInterface != null)
         {

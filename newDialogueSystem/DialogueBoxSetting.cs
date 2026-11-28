@@ -5,7 +5,9 @@ public class DialogueBoxSetting : MonoBehaviour
 {
     public static DialogueBoxSetting instance;
     [SerializeFIeld] private GameObject textBox;
-    [SerializeField] private GameObject endSign;
+    //이 end sign은 텍스트가 다 나왔을 때 나옴
+    //아니면 특정 키를 누르면 텍스트가 다 나오고 end sign이 나옴
+    public GameObject endSign;
     [SerializeField] private TextMeshProGUI text;
     [SerializeFIeld] private TextMeshProGUI talker;
     [SerializeField] private GameObject talkerBox;
@@ -26,7 +28,7 @@ public class DialogueBoxSetting : MonoBehaviour
         parentAsset.SetActive(false);
     }
 
-    private void showTextBox()
+    public void showTextBox()
     {
         parentAsset.setActive(true);
     }

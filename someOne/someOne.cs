@@ -18,32 +18,30 @@ public class someOne : MonoBehaviour, collisionInterface {
 
     
 
-    private void collisionEnter(Collision collision) {
-        if(collision.gameObject.tag == "player"){
-            if(isExit == true){
-                return;
-            }
-            isExit = false;
-            
+    public void CollisionEnter(GameObject target) {
+        if (isExit)
+        {
+            player.instance.moveLeft();
+            return; //나중에 다시 들어올 수가 없음
         }
     }
 
-    private void collisionExit(Collision2D collision){
-        if(collision.gameObject.tag == "player"){
+    public void CollisionExit(GameObject target){
+        //여기가 False
+        if (!isExitArea())
+        {
+            isExit = false;
+        }
+
+        else
+        {
             isExit = true;
-            count++;
-            isExitArea();
-            if(count >= 3)
-            {
-                
-            }
-            //여기에 대화 출력
         }
 
     }
     //이제 개무시하고 그냥 지나갈 경우 -> 한 3번 정도 물어봄
-    private void isExitArea(){
-        
+    private bool isExitArea(){
+        return false;
     }
 
     
