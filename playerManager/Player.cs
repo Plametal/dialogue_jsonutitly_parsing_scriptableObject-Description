@@ -13,9 +13,7 @@ public class Player : MonoBehaviour, collisionInterface {
     private int routineCheckNum = 0;
     private int playerSpeed = 3f;
     //이게 접근한 위치에 맞게 설정
-    public List<text> touchPos;
-    private List<text> checkPos = {"toilet", "livingRoom", "desk", "bed"};
-    //private bool isExit
+    
 
     private void Update()
     {
@@ -24,13 +22,7 @@ public class Player : MonoBehaviour, collisionInterface {
         }
     }
 
-    public void onCollisionEnter(Collision2D target){
-        if(target.gameObject.tag == "object" && Input.GetKeyDown(KeyCode.F))
-        {
-            touchPos.push(target.name);
-        }
     
-    }
     //똑같은 행위ㅣ 반복
     public void getSomeTrue(bool check)
     {
@@ -59,32 +51,7 @@ public class Player : MonoBehaviour, collisionInterface {
 
 
 
-    //pc가 이동한 경로 확인용 -> 그리고 반복된 상황이 3번 연속 진행되면 엔딩으로 가는 용도
-    public void routeCheck()
-    {
-        if(currentRoutineCheck == true && prevRoutineCheck == true)
-        {
-            routineCheckNum++;
-            if(routineCheckNum >= 3)
-            {
     
-                return;
-            }
-            else return;
-        }
-
-        else if(currentRoutineCheck == false)
-        {
-            prevRoutineCheck = true;
-            currentRoutineCheck = false;
-            routeCheckNum = 0;
-        }
-
-        else if(routineCheckNum >= 3)
-        {
-            //엔딩
-        }
-    }
 
     private IEnumulator moveToward(Vector2 destination)
     {
@@ -101,7 +68,7 @@ public class Player : MonoBehaviour, collisionInterface {
 
     public void moveToDestination(Vector2 destination)
     {
-        if (isMove)
+        if (!isMove)
         {
             StartCoroutine(moveToward(destination));
         }
@@ -111,17 +78,18 @@ public class Player : MonoBehaviour, collisionInterface {
     //  그냥 접근금지 쪽을 나타냄
     public void moveLeft()
     {
-        if(player.transform.position == 180)
+        if(player.transform.position == 180 && !isMove)
             player.transform.rotation += 180;
         moveToDestination((player.transform.position.x -5f, player.transform.position.y));
     }
 
     public void moveRight()
     {
-        if(player.transform.position == 180)
+        if(player.transform.position == 180 && !isMove)
             player.transform.rotation -= 180;
         moveToDestination((player.transform.position.x +5f, player.transform.position.y));
     }
+    
     
     
 }

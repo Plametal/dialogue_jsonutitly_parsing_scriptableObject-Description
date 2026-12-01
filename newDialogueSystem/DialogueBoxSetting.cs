@@ -9,11 +9,13 @@ public class DialogueBoxSetting : MonoBehaviour
     //아니면 특정 키를 누르면 텍스트가 다 나오고 end sign이 나옴
     public GameObject endSign;
     [SerializeField] private TextMeshProGUI text;
-    [SerializeFIeld] private TextMeshProGUI talker;
+    [SerializeField] private TextMeshProGUI talker;
     [SerializeField] private GameObject talkerBox;
     //위에 게임오브젝트를 모아둘 부모 오브젝트
-    [SerializeFIeld] private GameObject parentAsset;
-
+    [SerializeField] private GameObject parentTextAsset;
+    [SerializeField] private GameObject parentSelectionAsset;
+    [SerializeField] private GameObject firstSelection, secondSelection, thirdSelection;
+    [SerializeField] private TextMeshProGUI firstSelectionText, secondSelectionText, thirdSelectionText;    
     void Awake()
     {
         if(instance == null){
@@ -21,16 +23,37 @@ public class DialogueBoxSetting : MonoBehaviour
             DonDestroyOnLoad(this);
         }
 
+
         else{
             Destroy(this);
         }
         
         parentAsset.SetActive(false);
+        parentSelectionAsset.SetActive(false);
     }
 
     public void showTextBox()
     {
         parentAsset.setActive(true);
+        Player.instance.isMove = false;
+    }
+
+    public void showOffTextBox()
+    {
+        parentAsset.setActive(false);
+        Player.instance.isMove = true;
+    }
+
+    public void showSelectionBox()
+    {
+        parentSelectionAsset.setActive(true);
+        Player.instance.isMove = false;
+    }
+
+    public void showOffSelectionBox()
+    {
+        parentSelectionAsset.setActive(false);
+        Player.instance.isMove = true;
     }
 
     
