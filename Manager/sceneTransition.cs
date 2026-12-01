@@ -1,8 +1,8 @@
 using UnityEngine;
-using UnityEngine.Scene;
+using UnityEngine.SceneManagement;
 using UnityEngine.Generic;
 using UnityEngine.UI;
-public class sceneTransition : Monobehaviour
+public class sceneTransition : MonoBehaviour
 {
     public static sceneTransition instance;
     [SerializeField] private Image backGround;
@@ -33,11 +33,17 @@ public class sceneTransition : Monobehaviour
         }
     }
 
-    
+    public IEnumulator bedSceneTransition(ActivationManager active)
+    {   fadeIn();
+        active?.Invoke();
+        yield return new WaitForSeconds(2f);
+        fadeOut();
+    }
 
     private void fadeIn()
     {
         // 맨 마지막 매개변수가 속도인데 나중에 유니티에서 확인해보고 다시 결정
+        player.instance.isMove = false;
         backGround.a = MathF.moveTowards(100,0, 30);
                 
     }
@@ -45,6 +51,7 @@ public class sceneTransition : Monobehaviour
     private void fadeOut()
     {
         backGround.a = MathF.moveTowards(0, 100, 30);
+        player.instance.isMove = true; 
     }
 
 }
